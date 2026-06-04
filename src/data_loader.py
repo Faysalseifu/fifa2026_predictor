@@ -40,3 +40,11 @@ def load_processed_data(filename: str) -> pd.DataFrame:
     if not file_path.exists():
         raise FileNotFoundError(f"Processed file not found at {file_path}")
     return pd.read_csv(file_path)
+
+if __name__ == "__main__":
+    print("Testing data loader...")
+    try:
+        df_results = load_raw_results()
+        print(f"Successfully loaded {len(df_results)} rows from results.csv")
+    except Exception as e:
+        print(f"Failed to load raw results: {e}")
